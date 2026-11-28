@@ -106,7 +106,7 @@ ClassInfo
 	customSpecName_3	"Commander"
 	customSpecIcon_3	"gfx/2d/hud/hlp_overload"
 
-	c_att_0				"MB_ATT_CLONERIFLE|DC-15A Blaster Rifle|2,4"
+	c_att_0				"MB_ATT_CLONERIFLE|DC-15A Blaster Rifle ^9(CTR)|2,4"
 	c_att_1				"MB_ATT_CLONEBLOBS|> DC-15A Conc Blast|2,2"
 	c_att_2				"MB_ATT_STRONGBLOBS|> DC-15A Ion Blast|2,2"
 	c_att_3				"MB_ATT_DLT19|DLT-19 Blaster Rifle|6,4,2|A heavy blaster rifle, higher levels increase the clip size and ease of aiming"
@@ -129,8 +129,8 @@ ClassInfo
 	c_att_19			"MB_ATT_FLECHETTE|FC-1 Flechette Launcher|8|^1RoF: .8x, Mag Reload: .76x"
 	c_att_20			"MB_ATT_FLECHETTE_NADES|> Flechette Bomb|4,4"
 	c_att_21			"MB_ATT_ROCKET_LAUNCHER|PLX-2M Missile Launcher|8|^2Det: Stagger/push, Velocity: 1.15x, ^1Reload: .66x"
-	c_att_22			"MB_ATT_UGL|Burst Grenade Launcher ^9(UGL)|5|^2Det: Stagger/slow"
-	c_att_23   			"MB_ATT_BASE_TD|Thermal Grenade|1,1,1"
+	c_att_22			"MB_ATT_UGL|Grenade Launcher ^9(Burst UGL)|5|^2Volley: 3, Det: Stagger/slow"
+	c_att_23  	"MB_ATT_BASE_TD|Thermal Grenade|1,1,1"
 	c_att_24			"MB_ATT_FLASH_NADE|Flashbang Grenade|2,2"
 	c_att_25			"MB_ATT_GAS_NADE|Gas Grenade|2,2"
 	c_att_26			"MB_ATT_MICRO_GRENADES|V-59 Conc Grenade|3,3,3"
@@ -143,8 +143,7 @@ ClassInfo
 	c_att_31			"MB_ATT_CLONERIFLE|DC-15A Blaster Rifle|4,6,30"
 	c_att_32			"MB_ATT_CLONEBLOBS|> DC-15A Conc Blast|2,2,2"
 	c_att_33			"MB_ATT_STRONGBLOBS|> DC-15A Ion Blast|2,2,2"
-	c_att_34			"MB_ATT_SHOTGUN|Blast Cannon ^9(Shotgun)|8,8,8|^2RoF: 2x, Velocity: 1.2x, ^1Damage: .5x,
-^1Reload Speed: .28x""
+	c_att_34			"MB_ATT_SHOTGUN|Blast Cannon ^9(Shotgun)|8,8,8|^2RoF: 2x, Velocity: 1.2x, ^1Damage: .5x, Reload Speed: .28x"
 	c_att_35			"MB_ATT_DISRUPTOR|Beam Cannon ^9(Disruptor)|20,4|^2Hit: Push, Max Charge Hit: Pierce, RoF: 20x,
 ^1Damage: .25x, Drain: .25x, Mag Reload: .4x"
 	c_att_36			"MB_ATT_THROWER|CR-24 Flame Rifle ^9(Thrower)|5|^1Mag Reload: .76x"
@@ -170,15 +169,15 @@ WeaponInfo0
 	MissileEffect			"Blaster/Shot02R"
 	MissileMissEffect		"Blaster/Impact_Wall01"
 	FlashSound0			"sound/weapons/minigun/fire.wav"
-	isMinigun			1
+
 	Icon				"gfx/hud/w_icon_rotary_cannon"
 	WeaponName			"Z-6 Rotary Blaster Cannon"
+
 	customammo			900
-	clipSize			300
-	altFireEnabled		1
+	clipSize			  300
 	FPMult				1.1
-	damageMod			1.05
-	rateMod				0.62
+	damageMod	1.05
+	rateMod			0.62
 	isMinigun			1
 }
 
@@ -188,24 +187,28 @@ WeaponInfo1
 	WeaponBasedOff		WP_BLASTER_PISTOL
 	NewWorldModel		"models/weapons2/se-14c_pistol/blaster_pistol_w.glm"
 	NewViewModel		"models/weapons2/se-14c_pistol/blaster_pistol.md3"
+
 	Icon				"gfx/hud/w_icon_se-14c"
 	WeaponName			"SE-14C Blaster Pistol"
+
 	FlashSound0			"sound/weapons/SE-14c/fire.wav"
 	altFlashSound0		"sound/weapons/SE-14c/fire.wav"
 	ChargeSound			"sound/weapons/bryar/altcharge.mp3"
+
 	FPChargeMult		1.1
 	customAmmo			600
 }
 
 WeaponInfo2
 {
-	WeaponToReplace		WP_FRAG_NADE
+	WeaponToReplace	WP_FRAG_NADE
 	WeaponBasedOff		WP_FRAG_NADE
-	NewWorldModel		"models/weapons2/Stormi_TD/stormiTD_w.glm"
+	NewWorldModel	"models/weapons2/Stormi_TD/stormiTD_w.glm"
 	NewViewModel		"models/weapons2/Stormi_TD/stormiTD.md3"
 	MissileModel		"models/weapons2/Stormi_TD/stormiTD_proj.md3"
 	AltMissileModel		"models/weapons2/Stormi_TD/stormiTD_proj.md3"
 	altMissileMissEffect	"grenades/EXP_alt"
+
 	Icon				"gfx/hud/w_icon_StormiTD"
 	WeaponName			"Frag Grenade"
 }
@@ -218,66 +221,117 @@ WeaponInfo3
 	NewViewModel		"models/weapons2/CR-24_flamerifle/rifle.md3"
 	Icon				"gfx/hud/w_icon_cr-24_flamerifle"
 	WeaponName			"CR-24 Flame Rifle"
+
 	customAmmo			700
-	clipsize			140
+	clipsize			  140
 	ReloadTimeModifier	1.3
+
+	hasAnimOverrides	1
+	animReadyRun			BOTH_DC15_IDLE
+	animReady		   		BOTH_DC15_IDLE
+	animReadyWalk				BOTH_WESTARM5_READY
+	animReadyNoAmmo	BOTH_HEADSHAKE
+
+	animAttackRun			BOTH_WESTARM5_ATTACK
+	animAttack				  BOTH_WESTARM5_ATTACK
+	animAttackWalk		BOTH_WESTARM5_ATTACK
+ animStand BOTH_STAND1
 }
 
 WeaponInfo4
 {
-	WeaponToReplace		WP_REPEATER
+	WeaponToReplace	WP_REPEATER
 	WeaponBasedOff		WP_REPEATER
 	NewWorldModel		"models/weapons2/heavy_repeater/heavy_repeater_w.glm"
-	NewViewModel		"models/weapons2/heavy_repeater/heavy_repeater.md3"
+	NewViewModel		 "models/weapons2/heavy_repeater/heavy_repeater.md3"
 	NewHandsModel		"models/weapons2/heavy_repeater/heavy_repeater_hand.md3"
-	NewBarrelModel		"models/weapons2/heavy_repeater/heavy_repeater_barrel.md3"
+	NewBarrelModel	"models/weapons2/heavy_repeater/heavy_repeater_barrel.md3"
+
 	Icon				"gfx/hud/w_icon_repeater"
 	WeaponName			"Imperial Heavy Repeater"
-	FPMult				0.55
-	clipSize			200
+
+	altMissileMissEffect		"concussion/explosion"
+	altMissileHitHumanEffect	"concussion/explosion"
+	altMissileHitDroidEffect	"concussion/explosion"
+ altMuzzleEffect "Blaster/MuzzleFlash01B"
+
 	ReloadTimeModifier	1.5
-	damageMod			0.55
+	FPMult				    0.55
+	damageMod			  0.55
 	velocityMod			1.75
-	customammo			800
+	clipSize			 200
+	customammo		800
+
+	hasAnimOverrides	1
+	animReadyRun		BOTH_WESTARM5_IDLE
+	animReady			BOTH_WESTARM5_IDLE
+	animStand			BOTH_STAND1
+	animReadyNoAmmo	BOTH_HEADSHAKE
 }
 
 WeaponInfo5
 {
 	WeaponToReplace		WP_SHOTGUN
 	WeaponBasedOff		WP_CLONE_RIFLE
-	NewWorldModel		"models/weapons2/dc-15_ext/dc-15_ext_w.glm"
-	NewViewModel		"models/weapons2/dc-15_ext/dc-15_ext.md3"
-	Icon				"gfx/hud/w_icon_clonerifle_blobs"
-	WeaponName			"Blast Cannon"
+	NewWorldModel		"models/weapons2/blaster_r/blaster_w.glm"
+	NewViewModel		"models/weapons2/blaster_r/blaster.md3"
+
+	Icon				"gfx/hud/w_icon_blaster"
+	WeaponName	"E-11e Blast Cannon"
+
 	MuzzleEffect		"Blaster/MuzzleFlash01R"
-	MissileEffect		"Blaster/Shot01R"
+	MissileEffect	"Blaster/Shot01R"
 	FlashSound0			"sound/weapons/enfo_pistol/fire.mp3"
 	AltFlashSound0		"sound/weapons/enfo_pistol/fire.mp3"
+
 	rateMod				0.5
-	damageMod			0.5
+	damageMod		0.5
 	VelocityMod			1.2
 	ReloadTimeModifier	3.5
 	clipsize			60
 	customammo 600
+
+	hasAnimOverrides	1
+	animReadyRun			TORSO_WEAPONREADY3
+	animReady						TORSO_WEAPONREADY3
+	animReadyWalk			BOTH_WESTARM5_READY
+	animReadyNoAmmo	BOTH_HEADSHAKE
+
+	animAttackRun	BOTH_ATTACK3
+	animAttack		  BOTH_ATTACK3
+	animAttackWalk	BOTH_WESTARM5_ATTACK
 }
 
 WeaponInfo6
 {
-	WeaponToReplace		WP_DISRUPTOR
+	WeaponToReplace	WP_DISRUPTOR
 	WeaponBasedOff		WP_BOWCASTER
-	NewWorldModel		"models/weapons2/canderous_blaster/cand_blaster_w.glm"
+	NewWorldModel	"models/weapons2/canderous_blaster/cand_blaster_w.glm"
 	NewViewModel		"models/weapons2/canderous_blaster/cand_blaster.md3"
-	MuzzleEffect		"Blaster/MuzzleFlash01R"
-	altMuzzleEffect		"Blaster/MuzzleFlash01R"
-	MissileEffect		"repeater/projectile"
+
+	MuzzleEffect		"grenades/glowimpactS"
+	altMuzzleEffect		"grenades/glowimpactS"
+
 	Icon				"gfx/hud/w_icon_cand_blaster"
 	WeaponName			"Beam Cannon"
+
 	clipsize			600
-	customammo			6000
+	customammo	6000
 	reloadtimemodifier	2.5
 	fpmult				0.25
-	damageMod			0.25
-	rateMod				0.05
+	damageMod	0.25
+	rateMod			0.05
+
+	hasAnimOverrides	1
+	animReadyRun			TORSO_WEAPONREADY3
+	animReady				BOTH_WESTARM5_READY
+	animReadyWalk			BOTH_WESTARM5_SCOPED_READY
+	animReadyNoAmmo	BOTH_HEADSHAKE
+
+	animAttackRun	BOTH_ATTACK3
+	animAttack			BOTH_WESTARM5_ATTACK
+	animAttackWalk	BOTH_WESTARM5_SCOPED_ATTACK
+ animStand BOTH_PLX1_IDLE
 }
 
 WeaponInfo7
@@ -286,64 +340,111 @@ WeaponInfo7
 	WeaponBasedOff		WP_CLONE_RIFLE
 	NewWorldModel		"models/weapons2/dc-15_ext/dc-15_ext_w.glm"
 	NewViewModel		"models/weapons2/dc-15_ext/dc-15_ext.md3"
+
 	Icon				"gfx/hud/w_icon_clonerifle_blobs"
 	WeaponName			"DC-15A Blaster Rifle"
-	MuzzleEffect				"Blaster/MuzzleFlash01R"
-	altMuzzleEffect				"Blaster/MuzzleFlash01R"
+
+	MuzzleEffect		"Blaster/MuzzleFlash01R"
 	MissileEffect				"Blaster/Shot01R"
-	altMissileEffect			"acp_array/shot"
+
+	altMuzzleEffect		"Blaster/MuzzleFlash01R"
+	altMissileEffect	"acp_array/shot"
 	altMissileMissEffect		"sbd/impact_cannon"
 	altMissileHitHumanEffect	"sbd/impact_cannon"
 	altMissileHitDroidEffect	"sbd/impact_cannon"
+
+ ChargeEffect			"gfx/effects/bryarfrontflash"
+
 	customammo 800
+	hasAnimOverrides	1
+	animReadyNoAmmo	BOTH_HEADSHAKE
 }
 
 WeaponInfo8
 {
-	WeaponToReplace		WP_DC_CARBINE
+	WeaponToReplace	WP_DC_CARBINE
 	WeaponBasedOff		WP_DC_CARBINE
-	NewWorldModel		"models/weapons2/blaster_r/blaster_w_stock.GLM"
+	NewWorldModel	"models/weapons2/blaster_r/blaster_w_stock.GLM"
 	NewViewModel		"models/weapons2/blaster_r/blaster.md3"
+
 	Icon				"gfx/hud/w_icon_e11_extendedstock"
 	WeaponName			"E-11 Stun Carbine"
+
 	FlashSound0			"sound/weapons/blaster/alt_fire.mp3"
 	FlashSound1			"sound/weapons/blaster/alt_fire.mp3"
 	FlashSound2			"sound/weapons/blaster/alt_fire.mp3"
 	FlashSound3			"sound/weapons/blaster/alt_fire.mp3"
 	MuzzleEffect		"Blaster/MuzzleFlash01R"
 	MissileEffect		"Blaster/Shot01R"
+ altmuzzleEffect "Blaster/muzzleflash01b"
+
 	customAmmo			800
+
+	hasAnimOverrides	1
+	animReadyRun		TORSO_WEAPONREADY3
+	animReady			TORSO_WEAPONREADY3
+	animReadyWalk		TORSO_WEAPONREADY4
+	animReadyNoAmmo	BOTH_HEADSHAKE
+	animAttackRun		BOTH_ATTACK3
+	animAttack			BOTH_ATTACK3
+	animAttackWalk		BOTH_ATTACK4
+ animStand BOTH_STAND1
 }
 
 WeaponInfo9
 {
-	WeaponToReplace		WP_ROCKET_LAUNCHER
+	WeaponToReplace	WP_ROCKET_LAUNCHER
 	WeaponBasedOff		WP_ROCKET_LAUNCHER
-	NewWorldModel		"models/weapons2/merr_sonn/merr_sonn_w.glm"
+	NewWorldModel	"models/weapons2/merr_sonn/merr_sonn_w.glm"
 	NewViewModel		"models/weapons2/merr_sonn/merr_sonn.md3"
-	NewBarrelModel		"models/weapons2/merr_sonn/merr_sonn_barrel.md3"
+	NewBarrelModel	"models/weapons2/merr_sonn/merr_sonn_barrel.md3"
 	NewHandsModel		"models/weapons2/merr_sonn/merr_sonn_hand.md3"
+
 	Icon				"gfx/hud/w_icon_merrsonn"
 	WeaponName			"PLX-2M Missile Launcher"
+
 	clipSize		  	1
 	CustomAmmo			4
 	ReloadTimeModifier	1.5
 	velocityMod			1.15
+
+	hasAnimOverrides	1
+	animReadyRun			TORSO_WEAPONREADY3
+	animReady			TORSO_WEAPONREADY3
+	animReadyWalk			BOTH_WESTARM5_READY
+
+	animAttackRun	BOTH_ATTACK3
+	animAttack			BOTH_ATTACK3
+	animAttackWalk	BOTH_WESTARM5_ATTACK
+	animReadyNoAmmo	BOTH_HEADSHAKE
 }
 
 WeaponInfo10
 {
-	WeaponToReplace		WP_FLECHETTE
+	WeaponToReplace	WP_FLECHETTE
 	WeaponBasedOff		WP_FLECHETTE
-	NewWorldModel		"models/weapons2/golan_arms/golan_arms_w.glm"
+	NewWorldModel	"models/weapons2/golan_arms/golan_arms_w.glm"
 	NewViewModel		"models/weapons2/golan_arms/golan_arms.md3"
 	NewBarrelModel		"models/weapons2/golan_arms/golan_arms_barrel.md3"
+
 	Icon				"gfx/hud/w_icon_golancr1"
-	WeaponName			"FC-1 Flechette Launcher"
-	customAmmo			480
+	WeaponName		"FC-1 Flechette Launcher"
+
+	customAmmo	480
 	clipsize			60
 	ReloadTimeModifier	1.3
 	rateMod				1.25
+
+	hasAnimOverrides	1
+	animReadyRun	BOTH_PLX1_IDLE
+	animReady	BOTH_WESTARM5_IDLE
+	animReadyWalk	TORSO_WEAPONREADY3
+
+	animAttackRun		BOTH_ATTACK3
+	animAttack		BOTH_ATTACK3
+	animAttackWalk	BOTH_ATTACK3
+ animStand BOTH_STAND1
+	animReadyNoAmmo	BOTH_HEADSHAKE
 }
 
 description	"Heavy Stormtrooper
