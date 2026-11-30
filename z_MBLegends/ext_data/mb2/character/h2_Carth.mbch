@@ -10,57 +10,89 @@ ClassInfo
 
 	attributes			MB_ATT_FRAGS,3|MB_ATT_MANDO_PISTOL,3|MB_ATT_HEALING,2|MB_ATT_AMMO,3|MB_ATT_DASH,2|MB_ATT_QUICKTHROW,1|MB_ATT_DODGE,3|MB_ATT_MICRO_GRENADES,3|MB_ATT_SHIELD_RECHARGE,1|MB_ATT_BLAST_ARMOUR|MB_ATT_WOOKIE_STRENGTH,1|MB_ATT_BACTA,1|MB_ATT_TEMP_PSHIELD,2
 
-	maxhealth		125
-	maxarmor			125
-	damageGiven		1.15
+	maxhealth		 125
+	maxarmor			 125
+	damageGiven	1.15
 
-	saber1				kotor_vibrosword
-	saberstyle			SS_MEDIUM
+	saber1				 kotor_vibrosword
+	saberstyle	SS_MEDIUM
 
-	resource			RESOURCE_ENERGY
-	forcepool			120
+	resource		RESOURCE_ENERGY
+	forcepool	120
 
 	special1HUD			HUD_FRAGNADE
 	special2HUD			HUD_CONCNADE
+
 	special1			EAS_HI_DODGE
 	meleespecial1		EAS_HI_DODGE
 	special2			EAS_HI_DASH
+	meleespecial2			EAS_HI_DASH
 	special3			EAS_HI_QUICKTHROW
+	meleespecial3			EAS_HI_QUICKTHROW
 	special4			EAS_HI_TEMP_PSHIELD
+	meleespecial4			EAS_HI_TEMP_PSHIELD
 
+ tauntAnim BOTH_SALUTE
+ gloatAnim BOTH_VICTORY_FAST
+ flourishAnim BOTH_THUMBSUP
+
+	modelscale			1.0199
 	model			"sith_officer"
 	skin				"carth"
-	uishader	"models/players/sith_officer/mb2_icon_carth"
-	modelscale			1.0199
+	uishader	 "models/players/sith_officer/mb2_icon_carth"
 	uioverlay	"gfx/icons/spec_infantry"
 }
 
 WeaponInfo0
 {
-	WeaponToReplace		WP_MANDO_PISTOL
+	WeaponToReplace	WP_MANDO_PISTOL
 	WeaponBasedOff		WP_BLASTER_PISTOL
-	NewWorldModel		"models/weapons2/kotor_bpistol3/kotor_bpistol3_w.glm"
+	NewWorldModel	"models/weapons2/kotor_bpistol3/kotor_bpistol3_w.glm"
 	NewViewModel		"models/weapons2/kotor_bpistol3/kotor_bpistol3.md3"
-	Icon				"gfx/hud/w_icon_kotor_bpistol2_dual"
-	WeaponName			"Dual Blaster Pistols"
-	FlashSound0			"sound/weapons/kotor/fire_light.wav"
-	AltFlashSound0		"sound/weapons/kotor/fire_power1.wav"
-	ChargeSound			"sound/weapons/bryar/altcharge.mp3"
-	MuzzleEffect		"Blaster/MuzzleCharge01R"
-	AltMuzzleEffect		"Blaster/MuzzleFlash01R"
-	MissileEffect		"Blaster/Shot02r"
-	Missile3Effect		"Blaster/Shot04r"
+
+	Icon				   "gfx/hud/w_icon_kotor_bpistol2_dual"
+	WeaponName	"Dual Blaster Pistols"
+
+	FlashSound0			 "sound/weapons/kotor/fire_light.wav"
+	AltFlashSound0	"sound/weapons/kotor/fire_power1.wav"
+	ChargeSound			 "sound/weapons/bryar/altcharge.mp3"
+
+	MuzzleEffect   "saber/saber_bodyhit"
+	MissileEffect "Blaster/Shot02r"
+
+	AltMuzzleEffect "Blaster/MuzzleFlash01Y"
 	AltMissileEffect	"Blaster/Shot04r"
+
+	Missile3Effect		"Blaster/Shot04r"
 	PowerupShotEffect	"Blaster/Shot04r"
-	ChargeEffect		"gfx/effects/bryarfrontflash"
-	MissileMissEffect	"Blaster/Impact_Wall01"
+ OverchargeEffect "gfx/effects/yellow_bryarFrontFlash"
+	ChargeEffect "gfx/effects/yellow_bryarFrontFlash"
+
 	customammo			960
-	Clipsize			60
-	FPMult				1.1
+	Clipsize			  60
+	FPMult				 1.1
 	ratemod				1.05
+
+ hasAnimOverrides 1
+
+ //animReadyRun     BOTH_TRIPLE3_DUALSTANCE
+ animReady        BOTH_PISTOL_HERO_IDLE
+ animReadyWalk    BOTH_DUAL_PISTOLS_READY
+ animReadyNoAmmo  BOTH_DUAL_PISTOLS_DRAW
+
+ animRunAttackR  BOTH_DUAL_PISTOLS_ATTACK_R
+ animRunAttackL  BOTH_DUAL_PISTOLS_ATTACK_L
+ animWalkAttackR  BOTH_DUAL_PISTOLS_ATTACK_R
+ animWalkAttackL  BOTH_DUAL_PISTOLS_ATTACK_L
+
+ animCharge     BOTH_DUAL_PISTOLS_READY
+
+ animAttackZoom BOTH_DUAL_PISTOLS_ATTACK
+
+ animStand   BOTH_PISTOL_READY
 }
 
-description	"Carth Onasi
+description	"Carth Onasi - 'Fleet'
 
 ^9Weapons:
 - Melee
@@ -85,4 +117,4 @@ description	"Carth Onasi
 - Strength (1)
 - Blast Armor
 
-A speedy Dual Pistol wielder and grenadier with multiple forms of healing."
+An expert soldier and pilot who can weave in and out of combat with ease, all while dishing out high damage attacks."
