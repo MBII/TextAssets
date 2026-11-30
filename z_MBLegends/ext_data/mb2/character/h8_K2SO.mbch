@@ -6,21 +6,29 @@ ClassInfo
 	classNumberLimit	1
 	weapons				WP_A280|WP_MELEE|WP_SABER
 
+	WP_MeleeFlags		HELD_SLOW|HELD_HIGHDAMAGE
+	WP_SaberFlags		HELD_STUN|HELD_KNOCKDOWN|HELD_NODISARM
+	WP_A280Flags		 HELD_ALTRELOAD
+
 	attributes			MB_ATT_A280,2|MB_ATT_WOOKIE_HEALTH,3|MB_ATT_WOOKIE_STRENGTH,3|MB_ATT_AMMO,3|MB_ATT_BLAST_ARMOUR,1|MB_ATT_BESKAR,3|MB_ATT_ANTI_MT,2|MB_ATT_WOOKIEE_FURY,3|MB_ATT_RECHARGE,3|MB_ATT_SHIELD_RECHARGE,1|MB_ATT_FAKE_WOOKIEE|MB_ATT_GETUPS,1
 
-	maxhealth			210
+	maxhealth		210
 	maxarmor			200
-	basespeed			185
+
+	basespeed		183
+
 	resource			RESOURCE_BATTERY
-	forcepool			100
-	forceregen			1.2
+	forcepool		100
+	forceregen	1.2
 
 	forcepowers			FP_RAGE,3
+
 	special1			EAS_FP_RAGE
 	meleespecial1		EAS_FP_RAGE
 	special2			EAS_NONE
 	meleespecial2		EAS_NONE
 	special4			EAS_FP_RAGE
+ meleespecial4 EAS_FP_RAGE
 
 	meleeknockback_flat	150
 
@@ -28,13 +36,12 @@ ClassInfo
 	rageSoundOverride	"sound/chars/k2so/misc/taunt2.mp3"
 	bargeSoundOverride	"sound/chars/k2so/misc/death2.mp3"
 
-	DamageGiven			1.15
-	//damageTaken		0.8
+	DamageGiven			  1.15
 
 	knockbackGiven		1.1
 	knockbackTaken		0.2
 
-	saber1				k2melee_legends
+	saber1				   k2melee_legends
 	saberstyle			SS_TAVION
 	saberDamage			120
 	saberSpecialDamage	2
@@ -42,64 +49,74 @@ ClassInfo
 	APmultiplier		1.5
 	ASmultiplier		0.8
 	BPmultiplier		0
-	WP_MeleeFlags		HELD_SLOW|HELD_HIGHDAMAGE
-	WP_SaberFlags		HELD_STUN|HELD_KNOCKDOWN|HELD_NODISARM
-	WP_A280Flags		HELD_ALTRELOAD
 
-	//respawncustomtime	75000
+	meleeMoves			M_UPPERCUT|M_BLOCK|M_FBKICK|M_JUMPKICK|M_KATA|M_KICK|M_LEGSWEEP|M_RLKICK
 
-	flourishAnim		BOTH_STEADYSELF1
+	flourishAnim	BOTH_STEADYSELF1
 	deathAnim			BOTH_SBD_DEATH1
 	gloatAnim			BOTH_STAND5TOAIM
 	tauntAnim			BOTH_STAND1_TALK1
-	RunForward			BOTH_WALK1
-	RunBackward			BOTH_WALK1
-	saberstanceAnim		BOTH_TRIPLE3_DUALSTANCE
+	RunForward		BOTH_WALK1
+	RunBackward		BOTH_WALK1
+ //WalkForward BOTH_WALK7
+ //WalkBackward BOTH_WALKBACK_DUAL
+	saberstanceAnim		BOTH_MELEE_STAND2_IDLING
 
-	modelscale			1.16
-	model				"k2so"
+	modelscale			1.2199
+	model			"k2so"
 	skin				"default"
-	uishader			"models/players/k2so/mb2_icon_default"
-	uioverlay			"gfx/icons/brawler"
+	uishader "models/players/k2so/mb2_icon_default"
+	uioverlay	"gfx/icons/brawler"
 
-	meleeMoves			M_UPPERCUT|M_BLOCK|M_FBKICK|M_JUMPKICK|M_KATA|M_KICK|M_LEGSWEEP|M_RLKICK
+
 }
 
 WeaponInfo0
 {
-	WeaponToReplace		WP_A280
+	WeaponToReplace	WP_A280
 	WeaponBasedOff		WP_BLASTER_PISTOL
-	NewWorldModel		"models/weapons2/se-14c_pistol/blaster_pistol_w.glm"
+	NewWorldModel	"models/weapons2/se-14c_pistol/blaster_pistol_w.glm"
 	NewViewModel		"models/weapons2/se-14c_pistol/blaster_pistol.md3"
+
 	Icon				"gfx/hud/w_icon_se-14c"
 	WeaponName			"SE-14r Light Repeating Blaster"
-	altFlashSound0		"sound/weapons/SE-14c/fire.wav"
-	FlashSound0			"sound/weapons/SE-14c/fire.wav"
+
+	altFlashSound0	"sound/weapons/SE-14c/fire.wav"
+	FlashSound0			 "sound/weapons/SE-14c/fire.wav"
+
 	hasAnimOverrides	1
-	animStand			BOTH_STAND1
+
 	animReadyRun		BOTH_JANGO_PISTOL_IDLE
-	animReady			BOTH_JANGO_PISTOL_IDLE
+	animReady			  BOTH_PISTOL_HERO_IDLE
 	animReadyWalk		BOTH_MAND_PISTOL_READY
-	animReadyNoAmmo		BOTH_MAND_PISTOL_ATTACK
-	animAttackRun		BOTH_MAND_PISTOL_ATTACK
-	animAttack			BOTH_MAND_PISTOL_ATTACK
-	animAttackWalk		BOTH_MAND_PISTOL_ATTACK
-	animStand			BOTH_MAND_PISTOL_READY
-	clipsize			20
-	rateMod				1.45
-	FPmult				1.15
+
+	animReadyNoAmmo BOTH_SBD_DEATH1 //TORSO_BLASTER_OUT_TO_UP	//BOTH_GRIEVOUS_BLOCK_BR
+
+	animAttackRun		 BOTH_MAND_PISTOL_ATTACK
+	animAttack			  BOTH_MAND_PISTOL_ATTACK
+	animAttackWalk	BOTH_MAND_PISTOL_ATTACK
+
+	animStand			   BOTH_DOOKU_STANCE
+
+	clipsize	20
+	rateMod		1.45
+	FPmult		 1.15
 }
 
 WeaponInfo1
 {
-	WeaponToReplace		WP_SABER
-	WeaponBasedOff		WP_SABER
-	NewWorldModel		"models/weapons2/dummyblaster/model.glm"
+	WeaponToReplace	WP_SABER
+	WeaponBasedOff	WP_SABER
+	NewWorldModel	"models/weapons2/dummyblaster/model.glm"
 	NewViewModel		"models/weapons2/dummy/dummy.md3"
-	Icon				"models/weapons2/halo_melee/icon.png"
-	WeaponName			"Droid Spankers"
+
+	Icon		"models/weapons2/halo_melee/icon.png"
+	WeaponName	"Droid Spankers"
+
 	primGore			1
 	altGore				1
+ altFireenabled 0
+ selectsound "sound/interface/transition.mp3"
 }
 
 description	"K-2SO
@@ -113,11 +130,11 @@ description	"K-2SO
 ^1-- Slap/Gunbash/Grab only
 - Droid Spankers ^9(Cyan Saber)
 ^2-- Hit: Stagger/trip
-^2-- Knockback: +.65
 ^2-- Move Speed: 1.05x
+^2-- Knockback: +.65
 ^2-- Spec Damage: 2x
 ^2-- Radius: 12
-^1-- Defense: No
+^1-- Defense/Directional Block: No
 ^1-- Chain: 1
 ^1-- Length: 26
 - SE-14r Light Repeating Blaster ^9(A280 2)
@@ -129,10 +146,10 @@ description	"K-2SO
 - Droid Rage (3) ^3[CS1/4]
 
 ^8Attributes:
-- Fury (3)
 - Strength (3)
-- Battery Recharge (3)
 - Beskar (3)
+- Fury (3)
+- Battery Recharge (3)
 - Anti-Mind Trick (2)
 - Getup (1)
 - Armor Regen (1)
