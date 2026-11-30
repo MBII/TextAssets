@@ -6,30 +6,31 @@ ClassInfo
 	classNumberLimit	1
 
 	weapons				WP_MELEE|WP_MANDO_PISTOL|WP_SBD|WP_SABER
+
+	WP_MeleeFlags		HELD_SLOW
+	WP_SBDFlags			 HELD_NODISARM
+	WP_SaberFlags		HELD_NODISARM
+
 	attributes			MB_ATT_HEALING,2|MB_ATT_SHIELD_RECHARGE,2|MB_ATT_MANDO_PISTOL,3|MB_ATT_BLAST_ARMOUR|MB_ATT_BESKAR,2|MB_ATT_FUEL,3|MB_ATT_JETPACK|MB_ATT_AMMO,3|MB_ATT_FLAMETHROWER|MB_ATT_WOOKIE_STRENGTH,2|MB_ATT_FIREPOWER,3|MB_ATT_DEFLECT,0|MB_ATT_FP_SABER_DEFENSE,3|MB_ATT_GUN_DEFENSE,1|MB_ATT_WOOKIEE_FURY,2|MB_ATT_ENV_PROT,1|MB_ATT_FAKE_WOOKIEE|MB_ATT_GETUPS,1
 
 	maxhealth			300
 	maxarmor			30
-	blockRegenRate		999999
+
 	classflags			CFL_DISMEMBERFRAGILE|CFL_STRONGAGAINSTPHYSICAL|CFL_BLOODYMELEE
 
-	WP_MeleeFlags		HELD_SLOW
-	WP_SBDFlags			HELD_NODISARM
-	WP_SaberFlags		HELD_NODISARM
-
 	resource			RESOURCE_STABILITY
-	forcepowers			FP_SEE,1|FP_ABSORB,2|FP_RAGE,3
-	forcepool			100
+	forcepowers	FP_SEE,1|FP_ABSORB,2|FP_RAGE,3
+	forcepool			 100
 	forceregen			1.2
 	healthRegenCap      100
 	healthRegenAmount   4
 	healthRegenRate     8000
+
 	baseSpeed			200
-	skilltimermod       1.25
-	//rateoffire		1.15
-	//rateoffire_melee	1.15
+	skilltimermod  1.25
 
 	knockbackTaken		.6
+ knockbackGiven 1.1
 
 	special1			EAS_FP_RAGE
 	meleespecial1		EAS_FP_RAGE
@@ -41,18 +42,22 @@ ClassInfo
 	saber1				durgeshield_leg
 	saber2				durgeshield_leg
 	saberstyle			SS_DUAL
+	blockRegenRate		999999
 
-	model				"Durge"
+	model			"Durge"
 	skin				"jetpack"
 	uishader			"models/players/durge/mb2_icon_default"
-	uioverlay_r			"gfx/icons/aerial"
-	uioverlay_l			"gfx/icons/spec_infantry"
-	uioverlay_c			"gfx/icons/brawler"
-	modelscale			1.25
-	//respawncustomtime	75000
+	uioverlay_r		"gfx/icons/aerial"
+	uioverlay_l		"gfx/icons/spec_infantry"
+	uioverlay_c		"gfx/icons/brawler"
+	modelscale			1.199
 
-	gloatAnim			BOTH_DUAL_PISTOLS_DRAW
+	gloatAnim	BOTH_DUAL_PISTOLS_DRAW
 	flourishAnim		BOTH_FORCE_RAGE
+ saberStanceAnim BOTH_MELEE_STAND2
+ bowAnim BOTH_ARMSCROSSED_TAUNT		
+ walkforward BOTH_WALK7
+ walkbackward BOTH_WALKBACK_DUAL
 
 	meleeMoves			M_UPPERCUT|M_BLOCK|M_FBKICK|M_JUMPKICK|M_KATA|M_KICK|M_LEGSWEEP|M_PUNCH|M_RLKICK
 }
@@ -64,65 +69,112 @@ WeaponInfo0
 	NewWorldModel		"models/weapons2/dc-17_cw/dc-17_w.glm"
 	NewViewModel		"models/weapons2/dc-17_cw/dc-17_cw.md3"
 	NewHandsModel		"models/weapons2/dc-17_cw/dc-17_cw_hand.md3"
+
 	Icon				"gfx/hud/w_icon_dc-17_cw_dual"
-	WeaponName			"Durge's Blaster Pistols"
-	FlashSound0			"sound/weapons/se-44c/fire.wav"
-	altFlashSound0		"sound/weapons/se-44c/alt_fire.wav"
-	ChargeSound			"sound/weapons/bryar/altcharge.mp3"
-	FPMult				1.30
+	WeaponName			"Gen'Dai Blaster Pistols"
+
+	FlashSound0		 	"sound/weapons/se-44c/fire.wav"
+	altFlashSound0	"sound/weapons/se-44c/alt_fire.wav"
+	ChargeSound			 "sound/weapons/bryar/altcharge.mp3"
+
+ missileMissEffect "disruptor/wall_impact"
+ MissileHitHumanEffect "disruptor/flesh_impact"
+ MissileHitDroidEffect  "disruptor/flesh_impact"
+
+ altMuzzleEffect "disruptor/flesh_impact"
+ altMissileMissEffect "disruptor/alt_miss"
+ altMissileHitHumanEffect "disruptor/flesh_impact"
+ altMissileHitDroidEffect  "disruptor/flesh_impact"
+
+	FPMult				  1.30
 	customAmmo			800
-	rateMod				1.17
+	rateMod				 1.17
 	damageMod			1.15
+
+ hasAnimOverrides 1
+ animReadyRun  BOTH_DUAL_PISTOLS_IDLE
+ animReady      BOTH_PISTOL_HERO_IDLE
+ animReadyWalk  BOTH_DUAL_PISTOLS_READY
+
+ animCharge     BOTH_DUAL_PISTOLS_READY
+
+ animRunAttackR BOTH_DUAL_PISTOLS_ATTACK_R
+ animRunAttackL BOTH_DUAL_PISTOLS_ATTACK_L 
+
+ animWalkAttackR  BOTH_MAND_DUAL_PISTOLS_ATTACK_R
+ animWalkAttackL  BOTH_MAND_DUAL_PISTOLS_ATTACK_L
+
+ animReadyNoAmmo BOTH_DUAL_PISTOLS_IDLE
+
+ animAttackZoom BOTH_DUAL_PISTOLS_ATTACK
+
+ animStand BOTH_DUAL_PISTOLS_UP //BOTH_PISTOL_READY
 }
 
 WeaponInfo1
 {
-	WeaponToReplace		WP_SBD
+	WeaponToReplace	WP_SBD
 	WeaponBasedOff		WP_SBD
 	NewWorldModel		"models/weapons2/dummyblaster/model.glm"
-	NewViewModel		"models/weapons2/dummy/dummy.md3"
+	NewViewModel		 "models/weapons2/dummy/dummy.md3"
+
 	Icon				"gfx/hud/w_icon_sbdarm"
 	WeaponName			"Flechette Gatling Gauntlet"
+
 	customAmmo			63
-	clipsize			7
-	FlashSound0			"sound/weapons/halo_needler/fire.wav"
-	FlashSound1			"sound/weapons/halo_needler/fire.wav"
-	FlashSound2			"sound/weapons/halo_needler/fire.wav"
-	FlashSound3			"sound/weapons/halo_needler/fire.wav"
-	MissileMissEffect		"tusken/hitwall"
+	clipsize			  7
+
+	FlashSound0	"sound/weapons/halo_needler/fire.wav"
+	FlashSound1	"sound/weapons/halo_needler/fire.wav"
+	FlashSound2	"sound/weapons/halo_needler/fire.wav"
+	FlashSound3	"sound/weapons/halo_needler/fire.wav"
+ selectSound "sound/weapons/amban/ready.mp3"
+
+	MissileMissEffect		  "tusken/hitwall"
 	MissileHitHumanEffect	"flechette/flesh_impact"
 	MissileHitDroidEffect	"tusken/hitwall"
-	MissileEffect			"flechette/shot"
-	MuzzleEffect			null
+	MissileEffect	"flechette/shot" 
+	MuzzleEffect "Blaster/MuzzleFlash01Y"  //"saber/blood_sparks_mp"//needler/hit_wall "rockets/whistlingbird" "sparks/spark_explosion" 
+
 	altfireenabled		0
 	FPMult				1.50
-	rateMod             .9
-	damageMod           .8
+	rateMod   .9
+	damageMod .8
 	primgore			1
-	hasAnimOverrides	1
-	animReadyNoAmmo		BOTH_BLASTER_ATTACK
-	animAttackRun		BOTH_BLASTER_ATTACK
-	animAttack			BOTH_BLASTER_ATTACK
-	animAttackWalk		BOTH_BLASTER_ATTACK
-	animStand			BOTH_STAND1
-}
 
+	hasAnimOverrides	1
+	animReadyRun		BOTH_RUN1
+	animReady 		BOTH_MELEE_STAND2
+	animReadyWalk		BOTH_BLASTER_ATTACK
+
+	animReadyNoAmmo	BOTH_TRIPLE3_DUALSTANCE
+	animAttackRun	BOTH_BLASTER_ATTACK
+	animAttack			BOTH_BLASTER_ATTACK
+	animAttackWalk	BOTH_BLASTER_ATTACK	//BOTH_TRIPLE3_STAFFSTANCE
+	animStand			BOTH_PISTOL_HERO_IDLE
+}
 WeaponInfo2
 {
 	WeaponToReplace		WP_SABER
 	WeaponBasedOff		WP_SABER
 	NewWorldModel		"models/weapons2/dummyblaster/model.glm"
 	NewViewModel		"models/weapons2/dummy/dummy.md3"
+
 	Icon				"gfx/hud/w_icon_gunganshield"
 	WeaponName			"Wrist Energy Shields"
+
 	primFireEnabled		0
+
+ selectSound "sound/weapons/geonosian/fire.mp3"
 }
 
 ForceInfo0
 {
 	ForceToReplace		FP_SEE
+
 	Icon				"gfx/forcepowers/radar"
 	ForcePowerName		"Cybernetic Tracking Implant"
+
 	StartSound			"sound/ambience/kotor/consolebeep03.mp3"
 	LoopSound			"sound/ambience/cp_02_lp.wav"
 }
@@ -130,6 +182,7 @@ ForceInfo0
 ForceInfo1
 {
 	ForceToReplace		FP_ABSORB
+
 	Icon				"gfx/2d/hud/hlp_defend"
 	ForcePowerName		"Anti-Force Field"
 }
@@ -143,18 +196,18 @@ description	"Durge
 -- Saber Defense (3)
 -- Blaster Defense (1)
 ^2-- Radius: 5
-^1-- Prim Fire: No
+^1-- Attack/Directional Block: No
 ^1-- BP Regen: 0
 ^1-- Length: 35
-- Durge's Blaster Pistols ^9(WESTAR 3)
+- Gen'Dai Blaster Pistols ^9(WESTAR 3)
 ^2-- Damage: 1.15x
 ^2-- Drain: 1.3x
 ^1-- RoF: .85x
 - Flechette Gatling Gauntlet ^9(Arm Blaster 3)
-^1-- Damage: .8x
 ^2-- Drain: 1.5x
 ^2-- RoF: 1.1x
 ^1-- Sec Fire: No
+^1-- Damage: .8x
 
 ^3Abilities:
 - Jetpack ^3[Hold/2x Jump]
@@ -166,18 +219,19 @@ description	"Durge
 - Anti-Force Field ^9(Absorb 2) ^3[CS4]
 
 ^8Attributes:
-- Strength (2)
-- Armor Regen (2)
 - Healing (2)
-^2-- Regenerate: 4/8s > 100
-- Fury (2)
+^2-- Regenerate Bonus: 4/8s > 100
+- Armor Regen (2)
+- Strength (2)
 - Beskar (2)
+- Fury (2)
 - Climate Shielding (1)
 - Getup (1)
 - Blast Armor
 - Brawler Guard
 - Wookalike
+^2- Knockback Given: 1.1x
 ^2- Knockback Taken: .6x
-^1- Skill Recharge:  .8x
+^1- Skill Recharge: .8x
 
-A tanky dual pistoleer/brawler class equipped with a Jetpack and tools meant for destroying Jedi."
+A nigh-unkillable bounty hunter equipped with a Jetpack and tools meant for destroying Jedi."
