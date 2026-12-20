@@ -1,0 +1,277 @@
+Particle
+{
+	name				LingeringSmoke
+
+	flags				useAlpha
+
+	spawnFlags			evenDistribution rgbComponentInterpolation
+
+	count				8
+
+	life				1500 2000
+
+	delay				200 600
+
+	origin				0 -20 -20 20 20 20
+
+	rotation			0 360
+
+	rotationDelta		-10 10
+
+	velocity			10 -10 -10 30 10 10
+
+	acceleration		-4 -10 -10 12 10 10
+
+	gravity				2 20
+
+	rgb
+	{
+		start			0.1725 0.1725 0.1725 0.549 0.549 0.549
+	}
+
+	alpha
+	{
+		end				0
+		parm			50 60
+		flags			linear nonlinear
+	}
+
+	size
+	{
+		start			1 2
+		end				25 40
+		parm			30 50
+		flags			linear clamp
+	}
+
+	shaders
+	[
+		gfx/effects/alpha_smoke2
+	]
+}
+
+Light
+{
+	name				Flash
+
+	life				200
+
+	alpha
+	{
+		end				0
+		flags			random linear
+	}
+
+	rgb
+	{
+  start 1.0 0.85 0.55
+  end   1.0 0.75 0.50
+		flags			linear
+	}
+
+	size
+	{
+  start  25
+  end    80
+		flags			linear
+	}
+}
+
+CameraShake
+{
+	name				Shake
+
+	flags				usePhysics
+
+	life				500 800
+
+	bounce				2 3
+
+	radius				300
+}
+
+Sound
+{
+	name				Boom
+
+	sounds
+	[
+		sound/weapons/thermal/explode.wav
+	]
+}
+
+Particle
+{
+	name				explosion_cloud
+
+	count				4
+
+	life				500 1000
+
+	origin				0 -10 -10 5 10 10
+
+	rotation			0 360
+
+	rotationDelta		-8 8
+
+	velocity			10 -25 -25 35 25 25
+
+	alpha
+	{
+		start			0.3
+		end				0
+		parm			50
+		flags			linear
+	}
+
+	size
+	{
+		start			5 15
+		end				50 70
+		parm			20 40
+		flags			linear clamp
+	}
+
+	shaders
+	[
+		gfx/misc/exp02_2
+		gfx/misc/exp02_3
+	]
+}
+
+Tail
+{
+	count				6 10
+
+	life				300 500
+
+	origin				5 -10 -10 15 10 10
+
+	velocity			340 -420 -420 500 420 420
+
+	gravity				-600 -700
+
+	rgb
+	{
+		start			1 0.7 0.5 1 1 0.5
+	}
+
+	size
+	{
+		start			1 2
+		end				0.6 0.7
+		flags			linear
+	}
+
+	length
+	{
+		start			25 30
+		parm			20 50
+		flags			linear nonlinear
+	}
+
+	shaders
+	[
+		gfx/misc/spark
+	]
+}
+
+Particle
+{
+	flags				usePhysics
+
+	spawnFlags			rgbComponentInterpolation
+
+	count				20
+
+	life				1500 2000
+
+	bounce				0.3 0.5
+
+	origin				0 -10 -10 10 10 10
+
+	velocity			250 -450 -450 450 450 450
+
+	gravity				-450 -650
+
+	rgb
+	{
+		start			1 0.7 0.5 1 1 1
+	}
+
+	alpha
+	{
+		end				0
+		parm			80
+		flags			linear nonlinear
+	}
+
+	size
+	{
+		start			0.7 3.5
+		end				0.2 0.5
+		flags			linear
+	}
+
+	shaders
+	[
+		gfx/misc/spark
+	]
+}
+
+Decal
+{
+	rotation			-180 180
+
+	size
+	{
+		start			32 40
+	}
+
+	shaders
+	[
+		gfx/damage/burnmark1
+	]
+}
+
+Particle
+{
+	name				Copy of explosion_cloud
+
+	flags				setShaderTime
+
+	count				8
+
+	life				1200 1300
+
+	origin				0 -10 -10 15 10 10
+
+	rotation			0 360
+
+	rotationDelta		-4 4
+
+	velocity			0 -15 -15 5 15 15
+
+	gravity				0 10
+
+	alpha
+	{
+		end				0
+		parm			50
+		flags			linear
+	}
+
+	size
+	{
+		start			5 10
+		end				25 45
+		parm			25 40
+		flags			linear clamp
+	}
+
+	shaders
+	[
+		gfx/exp/explosion1
+		gfx/exp/slower_rocket_explosion
+	]
+}
