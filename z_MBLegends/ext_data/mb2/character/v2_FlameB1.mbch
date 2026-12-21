@@ -9,28 +9,28 @@ Classinfo
 
 	weapons				WP_MELEE|WP_THROWER|WP_FIRE_NADE
 
-	WP_UGLFlags			HELD_EXPLOSIVE|HELD_KNOCKBACK|HELD_STUN
+	WP_UGLFlags		HELD_EXPLOSIVE|HELD_KNOCKBACK|HELD_STUN
 	WP_PLX1Flags HELD_SLOW|HELD_FLAME|HELD_KNOCKBACK|HELD_CRIPPLE|HELD_EXPLOSIVE
-	WP_ThrowerFlags		HELD_ALTRELOAD
+	WP_ThrowerFlags	HELD_ALTRELOAD
 	AB_WLaserFlags		HELD_FLAME|HELD_LOWDAMAGE
 
 	attributes			MB_ATT_AMMO,4|MB_ATT_FIRE_GRENADES,2|MB_ATT_BLAST_ARMOUR,1|MB_ATT_ASSEMBLE,2|MB_ATT_DODGE,3|MB_ATT_SHIELD_RECHARGE,1|MB_ATT_DEXTERITY,1|MB_ATT_WRISTLASER|MB_ATT_ENV_PROT,1|MB_ATT_SENTRY,1|MB_ATT_FUEL,3|MB_ATT_FUELREGEN,3|MB_ATT_GETUPS,2|MB_ATT_THROWER
 
-	maxhealth			100
+	maxhealth		100
 	maxarmor			75
-	rankArmor			100
+	rankArmor		100
 
 	knockbacktaken		.9
 	basespeed			225
 
-	saber1				Vibro_bx_legends
-	saberstyle			SS_MEDIUM
+	saber1				 Vibro_bx_legends
+	saberstyle	SS_MEDIUM
 
 	special1HUD			HUD_FIRENADE
 	special2HUD			HUD_WRISTLASER
 
 	resource			RESOURCE_FUEL
-	forcepool			50
+	forcepool			   50
 	rankforcepool		75,100
 
 	special1			EAS_HI_DODGE
@@ -38,6 +38,7 @@ Classinfo
 	special2			EAS_HI_WRIST
 	meleespecial2		EAS_HI_WRIST
 	special4			EAS_HI_SENTRY_GUN
+ meleespecial4 EAS_HI_SENTRY_GUN
 
 	classflags			CFL_DISMEMBERFRAGILE
 
@@ -45,15 +46,15 @@ Classinfo
 
 	modelScale			1.0395
 
-	model				"battledroid"
-	skin				"flame"
-	uishader			"models/players/battledroid/mb2_icon_flame"
+	model		"battledroid"
+	skin			"flame"
+	uishader	"models/players/battledroid/mb2_icon_flame"
 
-	model_1				"battledroid"
-	skin_1				"plasma"
-	uishader_1			"models/players/battledroid/mb2_icon_plasma"
+	model_1		"battledroid"
+	skin_1			"plasma"
+	uishader_1	"models/players/battledroid/mb2_icon_plasma"
 
-	uioverlay_r			"gfx/icons/spec_infantry"
+	uioverlay_r	"gfx/icons/spec_infantry"
 
 	isCustomBuild		1
 	mbPoints			7
@@ -65,85 +66,100 @@ Classinfo
 ^2AoE: 350, Velocity: 1.2x, ^1Heavyweight, Damage: .05x"
 	c_att_4				"MB_ATT_UGL|Grenade Launcher ^9(UGL)|1|^2Det: Overblast/push/stagger, Damage: 2x"
 	c_att_5				"MB_ATT_POWER|Energy Pool: 75/100|1,1"
+	//c_att_6				"MB_ATT_ENV_PROT|Climate Shielding|-1,1,2"
 	
 	meleeMoves			M_PUNCH|M_UPPERCUT|M_BLOCK|M_FBKICK|M_JUMPKICK|M_KATA|M_KICK|M_LEGSWEEP|M_RLKICK
 }
 
 WeaponInfo0
 {
-	WeaponToReplace		WP_THROWER
+	WeaponToReplace	WP_THROWER
 	WeaponBasedOff		WP_THROWER
-	NewWorldModel		"models/weapons2/CR-24_flamerifle/rifle_w.glm"
+	NewWorldModel	"models/weapons2/CR-24_flamerifle/rifle_w.glm"
 	NewViewModel		"models/weapons2/CR-24_flamerifle/rifle.md3"
+
 	Icon				"gfx/hud/w_icon_cr-24_flamerifle"
 	WeaponName			"CR-24 Flame Rifle"
-	customAmmo			700
+
+	customAmmo	700
 	clipsize			140
 	ReloadTimeModifier	1.5
+
+ hasAnimOverrides 1
+ animReadyRun   TORSO_WEAPONIDLE3
+ animReady      TORSO_WEAPONIDLE3
+ animReadyWalk  TORSO_WEAPONREADY3 
+ animReadyNoAmmo  BOTH_ATTACK3
+ //animAttackRun BOTH_ATTACK3
+ //animAttack    BOTH_ATTACK3
+ //animAttackWalk  BOTH_ATTACK3
+ animStand   BOTH_WOOKIEE_RAGE_STAND
 }
 
 WeaponInfo1
 {
-	WeaponToReplace		WP_UGL
+	WeaponToReplace	WP_UGL
 	WeaponBasedOff		WP_UGL
-	Icon				"gfx/hud/w_icon_upl"
-	NewWorldModel		"models/weapons2/upl/upl_w.glm"
+
+	NewWorldModel	"models/weapons2/upl/upl_w.glm"
 	NewViewModel		"models/weapons2/upl/upl.md3"
-	NewHandsModel		"models/weapons2/upl/upl_hand.md3"
-	NewBarrelModel		"models/weapons2/upl/upl_barrel.md3"
+	NewHandsModel	"models/weapons2/upl/upl_hand.md3"
+	NewBarrelModel "models/weapons2/upl/upl_barrel.md3"
+
+	Icon				"gfx/hud/w_icon_upl"
 	WeaponName			"Modified Grenade Launcher"
+
 	flashSound0			"sound/weapons/upl/fire_mortar.wav"
 	flashSound1			"sound/weapons/upl/fire_mortar.wav"
 	flashSound2			"sound/weapons/upl/fire_mortar.wav"
 	flashSound3			"sound/weapons/upl/fire_mortar.wav"
+
+	damageMod			2
+
 	hasAnimOverrides	1
-	animReadyRun		BOTH_AMBAN_IDLE
-	animReady			BOTH_AMBAN_IDLE
+	animReadyRun	BOTH_AMBAN_IDLE
+	animReady			 BOTH_AMBAN_IDLE
 	animReadyWalk		TORSO_WEAPONREADY3
-	animReadyNoAmmo		BOTH_ATTACK3
-	animAttackRun		BOTH_ATTACK3
-	animAttack			BOTH_ATTACK3
+	animReadyNoAmmo	TORSO_WEAPONREADY3
+	animAttackRun	BOTH_ATTACK3
+	animAttack			 BOTH_ATTACK3
 	animAttackWalk		BOTH_ATTACK3
 	animStand			BOTH_WOOKIEE_RAGE_STAND
-	damageMod			2
 }
 
 WeaponInfo2
 {
-	WeaponToReplace		WP_BLASTER
+	WeaponToReplace	WP_BLASTER
 	WeaponBasedOff		WP_BLASTER
-	NewWorldModel		"models/weapons2/e5/e5_w.glm"
+	NewWorldModel	"models/weapons2/e5/e5_w.glm"
 	NewViewModel		"models/weapons2/e5/e5.md3"
+
 	Icon				"gfx/hud/w_icon_e5"
 	WeaponName			"E-5 Blaster Rifle"
-	hasAnimOverrides	1
-	animReadyRun		BOTH_STAND3
-	animReady			BOTH_STAND3
-	animReadyWalk		BOTH_STAND3
-	animReadyNoAmmo		BOTH_ATTACK3
-	animAttackRun		BOTH_ATTACK3
-	animAttack			BOTH_ATTACK3
-	animAttackWalk		BOTH_ATTACK3
-	animStand			BOTH_WOOKIEE_RAGE_STAND
+
+ hasAnimOverrides 1
+ animReadyRun   TORSO_WEAPONIDLE3
+ animReady      TORSO_WEAPONIDLE3
+ animReadyWalk  TORSO_WEAPONREADY3 
+ animReadyNoAmmo  BOTH_ATTACK3
+ animAttackRun BOTH_ATTACK3
+ animAttack    BOTH_ATTACK3
+ animAttackWalk  BOTH_ATTACK3
+ animStand   BOTH_WOOKIEE_RAGE_STAND
 }
 
 WeaponInfo3
 {
 	WeaponToReplace	WP_PLX1
-	WeaponBasedOff	WP_PLX1
+	WeaponBasedOff	 WP_PLX1
 	NewWorldModel	"models/weapons2/e60r_launcher/e60r_launcher_w.glm"
-	NewViewModel	"models/weapons2/e60r_launcher/e60r_launcher.md3"
+	NewViewModel	 "models/weapons2/e60r_launcher/e60r_launcher.md3"
 
 	Icon	"gfx/hud/w_icon_e60r_launcher"
 	WeaponName	"E-60R Missile Launcher"
 
-	Damagemod .05
-	VelocityMod 1.2
-	clipsize 2
-	customammo 4
-	splashRadius	350
-
 	FlashSound0	"sound/weapons/halo_rocket/fire.wav"
+	altFlashSound0	"sound/weapons/halo_rocket/fire.wav"
 
  altMuzzleEffect "firegrenade/prim_explode_new"
  altmissileEffect	"atst/side_alt_shot"
@@ -156,6 +172,12 @@ WeaponInfo3
 	missileMissEffect	"tarkin/explosion"
 	MissileHitHumanEffect	"tarkin/explosion"
 	MissileHitDroidEffect	"tarkin/explosion"
+
+	Damagemod   .05
+	VelocityMod 1.2
+	clipsize   2
+	customammo 4
+	splashRadius	350
 }
 
 Description	"B1-series Flame Battle Droid
@@ -185,4 +207,4 @@ Description	"B1-series Flame Battle Droid
 - Blast Armor
 ^2- Knockback Taken: .9x
 
-Battle Droids specializing in incendiary support."
+A more fortified variant of their cannon fodder predecessor, specializing in incendiary support."

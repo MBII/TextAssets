@@ -7,23 +7,23 @@ ClassInfo
 
 	weapons    WP_MELEE|WP_SABER|WP_ROCK_NADE|WP_T21
 
-	WP_SaberFlags  HELD_POISON
+	WP_SaberFlags HELD_POISON
 	WP_T21Flags   HELD_ALTRELOAD|HELD_STUN|HELD_POISON|HELD_FREEZE
  WP_RockNadeFlags HELD_KNOCKBACK
 
-	attributes   MB_ATT_ASSEMBLE,1|MB_ATT_WOOKIE_STRENGTH,1|MB_ATT_WOOKIEE_FURY,3|MB_ATT_T21,3|MB_ATT_GETUPS,2|MB_ATT_HEALING,2|MB_ATT_DEXTERITY,1|MB_ATT_STAMINA,1|MB_ATT_ROCK_NADE,16
+	attributes   MB_ATT_ASSEMBLE,1|MB_ATT_WOOKIE_STRENGTH,1|MB_ATT_WOOKIEE_FURY,3|MB_ATT_T21,3|MB_ATT_GETUPS,2|MB_ATT_HEALING,2|MB_ATT_DEXTERITY,1|MB_ATT_STAMINA,1|MB_ATT_ROCK_NADE,15
 
 	special1HUD   HUD_ROCKNADE
 
-	saberDamage   140
+	saberDamage 140
 	saberThrowDamage 80
 	saberSpecialDamage 2
 	saber1    talz_spear
 
 	BPmultiplier  0
 	APmultiplier  1.25
-	ASmultiplier  1
-	CSmultiplier  1
+	ASmultiplier  1.02
+	CSmultiplier  1.02
 
 	forcepowers   FP_SABERTHROW,0|FP_RAGE,3
 
@@ -34,29 +34,35 @@ ClassInfo
 	special4   EAS_FP_RAGE
 
 	maxhealth   390
-	maxarmor   0
+	maxarmor    0
+
+	baseSpeed   225
+	knockbackTaken  0.3
+	meleeknockback_flat 85
+	rateOfFire_Melee .95
 
 	resource   RESOURCE_RAGE
 	forcepool   100
+ forceRegen  0.6
 
 	meleeMoves   M_UPPERCUT|M_BLOCK|M_FBKICK|M_JUMPKICK|M_KATA|M_KICK|M_LEGSWEEP|M_PUNCH|M_RLKICK
 
-	meleeknockback_flat 85
-	rateOfFire_Melee .95
-	knockbackTaken  0.3
-
-	baseSpeed   225
-	tauntAnim   BOTH_ENGAGETAUNT
-	flourishAnim  BOTH_TUSKENTAUNT1
-	gloatAnim   BOTH_VICTORY_FAST
+ Runforward BOTH_WOOKIEE_RAGE_RUN
+ Runbackward BOTH_GRIEVOUS_RUNBACK
+ Walkforward BOTH_WALK_DUAL
+ Walkbackward BOTH_GRIEVOUS_WALKBACK //BOTH_WALKBACK_STAFF
+	tauntAnim    BOTH_ENGAGETAUNT
+	flourishAnim BOTH_TUSKENTAUNT1
+	gloatAnim    BOTH_VICTORY_FAST
 	saberStanceAnim  BOTH_SPEAR_IDLE
+ //bargeAnim BOTH_FLIP_F BOTH_GETUP_FROLL_B BOTH_KYLE_GRAB BOTH_PULLED_INAIR_F BOTH_STABDOWN_DUAL
 
 	uioverlay_r   "gfx/icons/brawler"
 	uioverlay_l   "gfx/icons/hybrid"
-	model    "talz"
-	skin    "default"
-	uishader   "models/players/talz/mb2_icon_default"
-	modelscale   1.19
+	model  "talz"
+	skin   "default"
+	uishader  "models/players/talz/mb2_icon_default"
+	modelscale  1.19
 
 
 	isCustomBuild  1
@@ -73,20 +79,22 @@ ClassInfo
 
 WeaponInfo0
 {
-	WeaponToReplace  WP_SABER
+	WeaponToReplace WP_SABER
 	WeaponBasedOff  WP_SABER
-	NewWorldModel  "models/weapons2/ewok_spear/ewok_spear.glm"
+	NewWorldModel "models/weapons2/ewok_spear/ewok_spear.glm"
 	NewViewModel  "models/weapons2/dummy/dummy.md3"
+
 	Icon    "models/weapons2/ewok_spear/w_icon_ewok_spear"
 	WeaponName   "Longspear"
+
 	selectSound "sound/weapons/wood/sheath.mp3"
 }
 
 WeaponInfo1
 {
-	WeaponToReplace		WP_T21
+	WeaponToReplace	WP_T21
 	WeaponBasedOff		WP_T21
-	NewWorldModel		"models/weapons2/bow/bowcaster_w.glm"
+	NewWorldModel	"models/weapons2/bow/bowcaster_w.glm"
 	NewViewModel		"models/weapons2/bow/bowcaster.md3"
 
 	Icon				"gfx/hud/w_icon_bow"
@@ -98,7 +106,7 @@ WeaponInfo1
 
 	MuzzleEffect		null
 	MissileModel		"models/weapons2/dc_gabow/greenarrow_arrow.md3"
-	MissileEffect		"bow/whoosh"
+	MissileEffect	"bow/whoosh"
 	MissileMissEffect		"bow/explosion"
 	MissileHitHumanEffect	"melee/kick_impact"
 	MissileHitDroidEffect	"melee/kick_impact"
@@ -109,33 +117,35 @@ WeaponInfo1
 
 	altMuzzleEffect		null
 	altMissileModel		"models/weapons2/dc_gabow/greenarrow_arrow.md3"
-	altMissileEffect		"bow/whoosh"
+	altMissileEffect	"bow/whoosh"
 	altMissileMissEffect		"bow/explosion"
 	altMissileHitHumanEffect	"melee/kick_impact"
 	altMissileHitDroidEffect	"melee/kick_impact"
-	clipSize   8
-	customAmmo   88
-	reloadTimeModifier 1.5
-	rateMod    0.65
+
+	clipSize     8
+	customAmmo   96
+	reloadTimeModifier 1.45
+	rateMod    0.4
 	altFireEnabled  0
+
 	hasAnimOverrides 1
-	animReadyRun  BOTH_DC15_IDLE
-	animReady   BOTH_DC15_IDLE
+	animReadyRun TORSO_WEAPONIDLE3
+	animReady    TORSO_WEAPONREADY3
 	animReadyWalk  TORSO_WEAPONREADY4
-	animReadyNoAmmo  TORSO_WEAPONREADY4
-	animAttackRun  BOTH_ATTACK4
-	animAttack   BOTH_ATTACK4
+	animReadyNoAmmo BOTH_STAND9
+	animAttackRun BOTH_ATTACK4
+	animAttack    BOTH_ATTACK4
 	animAttackWalk  BOTH_ATTACK4
 	animStand   TORSO_DROPWEAP4
 }
 
 WeaponInfo2
 {
-	WeaponToReplace  WP_ROCK_NADE
+	WeaponToReplace WP_ROCK_NADE
 	WeaponBasedOff  WP_ROCK_NADE
-	NewWorldModel  "models/weapons2/snowball/model.glm"
+	NewWorldModel "models/weapons2/snowball/model.glm"
 	NewViewModel  "models/weapons2/snowball/model.md3"
-	NewHandsModel  "models/weapons2/snowball/model_hand.md3"
+	NewHandsModel "models/weapons2/snowball/model_hand.md3"
 	MissileModel  "models/weapons2/snowball/model_proj.md3"
 	altMissileModel  "models/weapons2/snowball/model_proj.md3"
 
@@ -156,21 +166,21 @@ WeaponInfo2
 	MissileHitDroidEffect "grenades/exp_snowball"
 	FlashSound0  "sound/weapons/stone/fire.mp3"
 
-	damageMod			4
- splashRadius 15
- rateMod .97
+	damageMod			 4
+ splashRadius 17
+ rateMod .75
  
 	hasAnimOverrides 1
-	animReadyRun  BOTH_SPEAR_IDLE
-	animReady   BOTH_SPEAR_IDLE
+	animReadyRun BOTH_SPEAR_IDLE
+	animReady    BOTH_SPEAR_IDLE
 	animReadyWalk  BOTH_SPEAR_IDLE
-	animReadyNoAmmo  BOTH_SPEAR_IDLE
+	animReadyNoAmmo BOTH_SPEAR_IDLE
 	animAttackRun  BOTH_THERMAL_THROW2
 	animAttack   BOTH_THERMAL_THROW2
-	animAttackWalk  BOTH_THERMAL_THROW2
+	animAttackWalk BOTH_THERMAL_THROW2
 	animStand   BOTH_SPEAR_IDLE
  chargeSound 	"sound/weapons/rock_nade/ewok_charge.mp3"
-	selectSound   "sound/player/footsteps/ice_walk2.mp3"
+	selectSound  "sound/player/footsteps/ice_walk2.mp3"
 }
 
 description "Talz Native
@@ -183,19 +193,19 @@ description "Talz Native
 ^2-- Hit: Poison
 ^2-- Spec Damage: 2x
 ^2-- Knockback: +.15
-^2-- Length: 40
+^2-- Staff Length: 40
 ^2-- Radius: 5
 ^1-- Defense: No
-- Snowball ^9(Rock 16)
-^2-- Det: Push
-^2-- Damage: 4x
-^2-- RoF: 1.03x
-^2-- AoE: 15
 - Longbow ^9(T-21 3)
 ^2-- Hit: Stagger/slow/poison
-^2-- RoF: 1.53x
+^2-- RoF: 2.5x
 ^1-- Sec Fire: No
-^1-- Mag Reload: .66x
+^1-- Mag Reload: .68x
+- Snowball ^9(Rock 15)
+^2-- Det: Push
+^2-- Damage: 4x
+^2-- RoF: 1.33x
+^2-- AoE: 17
 
 ^3Abilities:
 - Saber Throw ^3[Saber CS1]
@@ -204,6 +214,7 @@ description "Talz Native
 
 ^5Powers:
 - Rage (3) ^3[CS4]
+^2-- Decay: .5x
 
 ^8Attributes:
 - Fury (3)
