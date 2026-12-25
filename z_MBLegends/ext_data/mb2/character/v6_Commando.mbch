@@ -17,7 +17,7 @@ ClassInfo
 
 	AB_TDartFlags	HELD_FLASH|HELD_CRIPPLE
 	WP_SaberFlags	HELD_POISON|HELD_CRIPPLE|HELD_SPEED
-	WP_TripMineFlags	HELD_KNOCKBACK|HELD_DISRUPTIFY|HELD_STUN|HELD_SLIPPERY|HELD_FLASH|HELD_PULSE
+	WP_TripMineFlags	HELD_PULL|HELD_TRACKING|HELD_CRIPPLE|HELD_STUN
 	WP_DetPackFlags	HELD_FLAME|HELD_KNOCKDOWN
 	WP_BlasterPistolFlags	HELD_TRACKING|HELD_ALTRELOAD|HELD_CRIPPLE
 	WP_ProjFlags	HELD_ALTRELOAD|HELD_SLOW
@@ -26,7 +26,7 @@ ClassInfo
 	WP_T21Flags	HELD_ALTRELOAD|HELD_CRIPPLE
 	WP_EE3Flags	HELD_ALTRELOAD|HELD_SLOW
 	WP_PLX1Flags	HELD_SLOW
-	WP_ThermalFlags	HELD_HIGHDAMAGE
+	WP_ThermalFlags	HELD_POISON|HELD_CRIPPLE|HELD_STUN
 
 	classflags	CFL_SEEING_STEALTH
 	hackrate	.85
@@ -53,6 +53,7 @@ ClassInfo
 	gloatAnim	BOTH_TALKCOMM1START
 	flourishAnim	TORSO_HANDSIGNAL3
 	saberStanceAnim	BOTH_SABER_OBIWAN_STANCE
+	MeditateAnim	BOTH_CROUCH3
 
 	special1HUD	HUD_TRACKINGDART
 	special2HUD	HUD_PLX1ROCKETS
@@ -88,15 +89,15 @@ ClassInfo
 	c_att_2				"MB_ATT_GRAPPLE_HOOK|Grapple Hook|-1,2|^3[CS4]"
 	c_att_3				"MB_ATT_KNOCKDOWN_ROLL|Knockdown Roll|4"
 	c_att_4				"MB_ATT_PISTOL|EC-17 Tracker ^9(Pistol)|2,0,2|^2Velocity: 1.30x, ^1RoF: 0.63x,
-^2Tracks / Cripples, ^1Mag Reload, ^1Sec Fire: Disabled"
-	c_att_5				"MB_ATT_PROJECTILE_RIFLE|DLT-19X Long Rifle ^9(Proj)|8|^1Damage: 0.45x, FP Drain: 0.45x, ^2Clip Size: High,
+^2Track / Slow, ^1Mag Reload, ^1Sec Fire: Disabled"
+	c_att_5				"MB_ATT_PROJECTILE_RIFLE|DLT-19X Long Rifle ^9(Proj.)|8|^1Damage: 0.45x, FP Drain: 0.45x, ^2Clip Size: High,
 ^1Heavyweight, ^2Mag Reload: 1.4x, ^2Velocity: 1.40x, ^1RoF: 0.95x"
 	c_att_6				"MB_ATT_DISRUPTOR|Disruptor Rifle|2,2"
 	c_att_7				"MB_ATT_CLOAK|Cloak|2"
 	c_att_8				"MB_ATT_THERMALS|Thermal Detonator|8"
-	c_att_9				"MB_ATT_BASE_TD|Thermal Grenade|2,0,0|^2Damage: 2.0x"
-	c_att_10			"MB_ATT_TRIP_MINES|Disruptor Mines ^9(Trip Mine)|2,0,2|^2Hit: Slips / Staggers / Knockback /
-Blinds / Pulses"
+	c_att_9				"MB_ATT_BASE_TD|Kouhun-B Canister ^9(Thermal)|2,0,0|^2Hit: Poison / Slow / Stagger, Radius: Large, RoF: 2.0x, ^1Damage: 0.50x"
+	c_att_10			"MB_ATT_TRIP_MINES|Vortex Snare ^9(Trip Mine)|2,0,2|^2Hit: Pull / Track / Smoke Screen / Stagger, RoF: 1.33x 
+Radius: Large, ^1Damage: 0"
 
 	c_att_15			"MB_ATT_BLASTER|Commando E-11 Rifle ^9(Blaster)|2,0,2|^2Damage: 1.05x, Velocity: 1.05x,
 ^2FP Drain: 1.05x, ^2RoF: 1.05x"
@@ -110,10 +111,10 @@ Blinds / Pulses"
 	c_att_21			"MB_ATT_CLOAK|Cloak|2,2"
 	c_att_22			"MB_ATT_SPY_DISGUISE|Disguise|2,0,2|^3[Style Swap In Melee]"
 	c_att_23			"MB_ATT_FLIPKICK|Flipkick|2"
-	c_att_24			"MB_ATT_TRACKING_DART|Neural Inhibitor ^9(T. Dart)|2,2,2|^2Hit: Blinds / Cripples
+	c_att_24			"MB_ATT_TRACKING_DART|Neural Inhibitor ^9(T. Dart)|2,2,2|^2Hit: Blind / Slow
 ^3[CS3 Melee]"
-	c_att_25			"MB_ATT_DET_PACK|Thermal Charge ^9(Det Pack)|2,0,0|^2Hit: Ignites / Knocks Down,
-Large Radius"
+	c_att_25			"MB_ATT_DET_PACK|Detonite Charge ^9(Det Pack)|2,0,0|^2Hit: Ignite / Knockdown,
+Radius: Large, Damage: 1.50x"
 
 	c_att_30			"MB_ATT_BLASTER|Commando E-11 Rifle ^9(Blaster)|2,0,2|^2Damage: 1.05x, Velocity: 1.05x,
 ^2FP Drain: 1.05x, ^2RoF: 1.05x"
@@ -167,12 +168,9 @@ WeaponInfo1
 	Icon	"gfx/hud/w_icon_dlt19scoped"
 	WeaponName	"DLT-19X Long Rifle"
 	MuzzleEffect	"Blaster/MuzzleCharge01R"
-	AltMuzzleEffect	"Blaster/MuzzleFlash01R"
 	MissileEffect	"blaster/Shot03R"
-	AltMissileEffect	"blaster/Shot03R"
 	clipsize	6
 	FlashSound0	"sound/weapons/DLT19/fire.wav"
-	AltFlashSound0	"sound/weapons/DLT19/fire.wav"
 	ratemod	1.05
 	fpmult	.45
 	damagemod	.45
@@ -217,7 +215,6 @@ WeaponInfo2
 	MissileHitHumanEffect	"Blaster/Impact_Wall01Y"
 	MissileHitDroidEffect	"Blaster/Impact_Wall01Y"
 	FlashSound0	"sound/weapons/mwc-35c/alt_fire.wav"
-	altFlashSound0	"sound/weapons/mwc-35c/alt_fire.wav"
 	hasAnimOverrides	1
 	animReadyRun	BOTH_STAND3
 	animReady	BOTH_STAND3
@@ -281,7 +278,6 @@ WeaponInfo5
 	velocitymod	1.60
 	fpmult	.85
 	primGore			1
-	altGore				1
 	MissileMissEffect	"flechette/wall_impact"
 	MissileHitHumanEffect	"flechette/flesh_impact"
 	MissileHitDroidEffect	"tusken/hitwall"
@@ -307,7 +303,6 @@ WeaponInfo6
 	Icon	"gfx/hud/w_icon_kotor_dispistol.tga"
 	WeaponName	"Seismic Hand Cannon"
 	MissileEffect	"Blaster/Shot03R"
-	MuzzleEffect	"Blaster/MuzzleFlash01R"
 	MissileMissEffect	"Blaster/Impact_Wall01R_E"
 	MissileHitHumanEffect	"Blaster/Impact_Wall01R"
 	MissileHitDroidEffect	"Blaster/Impact_Wall01R"
@@ -345,15 +340,10 @@ WeaponInfo7
 	AltFlashSound2	"sound/weapons/T-21/fire.mp3"
 	AltFlashSound3	"sound/weapons/T-21/fire.mp3"
 	AltFlashSound4	"sound/weapons/T-21/fire.mp3"
-	MuzzleEffect	"Blaster/MuzzleFlash01R"
 	AltMissileEffect	"Blaster/Shot03R"
 	MissileEffect	"Blaster/Shot12R"
 	MissileMissEffect	"Blaster/Impact_Wall01R_E"
-	MissileHitHumanEffect	"Blaster/Impact_Wall01R"
-	MissileHitDroidEffect	"Blaster/Impact_Wall01R"
 	AltMissileMissEffect	"Blaster/Impact_Wall01R_E"
-	AltMissileHitHumanEffect	"Blaster/Impact_Wall01R"
-	AltMissileHitDroidEffect	"Blaster/Impact_Wall01R"
 	clipsize	48
 	customammo	960
 	rateMod	1.60
@@ -387,7 +377,6 @@ WeaponInfo8
 	MuzzleEffect	"Blaster/MuzzleFlash01G"
 	AltMuzzleEffect	"Blaster/MuzzleFlash01G"
 	MissileEffect	"Blaster/Shot03G"
-	Missile3Effect	"Blaster/Shot03G"
 	AltMissileEffect	"Blaster/Shot03G"
 	PowerupShotEffect	"Blaster/Shot04G"
 	MissileMissEffect	"Blaster/Impact_Wall01R"
@@ -424,8 +413,9 @@ WeaponInfo10
 	NewWorldModel	"models/weapons2/detpack/det_pack_w.glm"
 	NewViewModel	"models/weapons2/detpack/det_pack.md3"
 	Icon	"gfx/hud/w_icon_detpack"
-	WeaponName	"Thermal Charge"
-	splashRadius	325
+	WeaponName	"Detonite Charge"
+	splashRadius	300
+	damagemod	1.5
 }
 
 WeaponInfo11
@@ -436,7 +426,37 @@ WeaponInfo11
 	NewViewModel	"models/weapons2/laser_trap/laser_trap.md3"
 	NewHandsModel	"models/weapons2/laser_trap/laser_trap_hand.md3"
 	Icon	"gfx/hud/w_icon_tripmine"
-	WeaponName	"Disruptor Mines"
+	WeaponName	"Vortex Snare"
+	MissileMissEffect			"smokenadeleg/explode_vol"
+	MissileHitHumanEffect	"smokenadeleg/explode_vol"
+	MissileHitDroidEffect	"smokenadeleg/explode_vol"
+	AltMissileMissEffect		"smokenadeleg/explode_vol"
+	AltMissileHitHumanEffect	"smokenadeleg/explode_vol"
+	AltMissileHitDroidEffect	"smokenadeleg/explode_vol"
+	damagemod	0
+	ratemod		.75
+	splashradius	400
+}
+WeaponInfo12
+{
+	WeaponToReplace		WP_THERMAL
+	WeaponBasedOff		WP_THERMAL
+	NewWorldModel		"models/weapons2/Stormi_TD/stormiTD_w.glm"
+	NewViewModel		"models/weapons2/Stormi_TD/stormiTD.md3"
+	MissileModel		"models/weapons2/Stormi_TD/stormiTD_proj.md3"
+	AltMissileModel		"models/weapons2/Stormi_TD/stormiTD_proj.md3"
+	Icon				"gfx/hud/w_icon_StormiTD"
+	MissileMissEffect			"slime_explosion_new"
+	MissileHitHumanEffect		"slime_explosion_new"
+	MissileHitDroidEffect		"slime_explosion_new"
+	AltMissileMissEffect		"slime_explosion_new"
+	AltMissileHitHumanEffect	"slime_explosion_new"
+	AltMissileHitDroidEffect	"slime_explosion_new"
+
+	WeaponName		"Kouhun-B Canister"
+	ratemod				.5
+	damagemod			.5
+	splashradius			200
 }
 
 description	"Imperial Storm Commando
@@ -450,7 +470,7 @@ description	"Imperial Storm Commando
 ^1-- Damage: Low (100)
 ^1-- Length: 16
 ^2-- Lightweight
-^2-- Hit: Slows/Poisons
+^2-- Hit: Slow / Poison 
 
 ^3Abilities:
 - Dodge (2) ^3[CS1]
