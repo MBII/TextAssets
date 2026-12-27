@@ -12,10 +12,9 @@
 	}
 	}
 
-
-
 models/players/ahsoka2/body
 	{
+	cull	disable
 	{
 		map models/players/ahsoka2/body
 		rgbGen lightingDiffuse
@@ -27,8 +26,6 @@ models/players/ahsoka2/body
        		 alphaGen lightingSpecular
 	}
 	}
-
-
 
 models/players/ahsoka2/belt_cloak
 	{
@@ -45,4 +42,33 @@ models/players/ahsoka2/belt_cloak
 	}
 	}
 
+models/players/ahsoka2/body_white
+	{
+	cull	disable
+	{
+		map models/players/ahsoka2/body_white
+		rgbGen lightingDiffuse
+	}
+ 	{
+        		map models/players/ahsoka2/body_s
+       		 blendFunc GL_SRC_ALPHA GL_ONE
+      		  detail
+       		 alphaGen lightingSpecular
+	}
+	}
+
+models/players/ahsoka2/belt_cloak_white
+	{
+	cull	disable
+	{
+		map models/players/ahsoka2/belt_cloak_white
+		rgbGen lightingDiffuse
+	}
+ 	{
+        		map models/players/ahsoka2/belt_cloak_s
+       		 blendFunc GL_SRC_ALPHA GL_ONE
+      		  detail
+       		 alphaGen lightingSpecular
+	}
+	}
 
