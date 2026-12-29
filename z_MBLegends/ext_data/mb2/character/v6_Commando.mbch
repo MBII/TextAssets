@@ -24,6 +24,7 @@ ClassInfo
 	WP_MeleeFlags	HELD_SPEED
 	WP_DCCarbineFlags	HELD_ALTRELOAD
 	WP_T21Flags	HELD_ALTRELOAD|HELD_CRIPPLE
+	WP_ShotgunFlags	HELD_ALTRELOAD
 	WP_EE3Flags	HELD_ALTRELOAD|HELD_SLOW
 	WP_PLX1Flags	HELD_SLOW
 	WP_ThermalFlags	HELD_POISON|HELD_CRIPPLE|HELD_STUN
@@ -80,7 +81,7 @@ ClassInfo
 	customSpecDesc_2	"Infiltrator Assassin"
 
 	customSpecName_3	"Breacher"
-	customSpecIcon_3	"gfx/menus/alpha/icon_weap_firerate"
+	customSpecIcon_3	"gfx/menus/alpha/Icon_Weap_Velocity"
 	customSpecDesc_3	"Frontline Disruptor"
 
 	c_att_0				"MB_ATT_BLASTER|Commando E-11 Rifle ^9(Blaster)|2,0,2|^2Damage: 1.05x, Velocity: 1.05x,
@@ -120,8 +121,8 @@ Radius: Large, Damage: 1.50x"
 ^2FP Drain: 1.05x, ^2RoF: 1.05x"
 	c_att_31			"MB_ATT_DEXTERITY|Dexterity|-1,2,4"
 	c_att_32			"MB_ATT_GRAPPLE_HOOK|Grapple Hook|-1,2|^3[CS4]"
-	c_att_33			"MB_ATT_EE4|Burst Carbine ^9(EE-4)|2,4|^1Damage: 0.50x, Velocity: 0.75x, FP Drain: 0.50x,
-^2RoF: 2.86x, ^1Reload: 2.0x, Clip Size: Small"
+	c_att_33			"MB_ATT_SHOTGUN|Spread Carbine ^9(Shotgun)|2,4|^1Damage: 0.75x, Velocity: 0.80x, FP Drain: 0.70x,
+^2RoF: 4.00x, ^1Mag Reload: 1.70x, Clip Size: Small"
 	c_att_34			"MB_ATT_EE3|T-21 Burst Repeater ^9(EE-3)|2,2,2|^2Damage: 1.60x, FP Drain: 1.60x, ^1Heavyweight,
 ^1RoF: 0.63x, Mag Reload, ^2Velocity: 1.20x"
 	c_att_35			"MB_ATT_T21|Seismic Hand Cannon ^9(T-21)|6|^2RoF: 1.54x, ^1Velocity: 0.90x,
@@ -194,19 +195,19 @@ WeaponInfo1
 
 WeaponInfo2
 {
-	WeaponToReplace	WP_EE4
+	WeaponToReplace	WP_SHOTGUN
 	WeaponBasedOff	WP_EE4
 	NewWorldModel	"models/weapons2/EE4_carbine/model_w.glm"
 	NewViewModel	"models/weapons2/EE4_carbine/blaster.md3"
 	Icon	"gfx/hud/w_icon_ee-4"
-	WeaponName	"EE-4 Burst Carbine"
-	damagemod	.5
-	ratemod	.35
-	fpmult	.5
-	clipsize	20
-	customammo	750
-	velocitymod	.75
-	reloadTimeModifier	2
+	WeaponName	"EE-4 Spread Carbine"
+	damagemod	.75
+	ratemod	.25
+	fpmult	.70
+	clipsize	48
+	customammo	1000
+	velocitymod	.80
+	reloadTimeModifier	1.70
 	MissileEffect	"blaster/dash_bolt"
 	MuzzleEffect		"Blaster/MuzzleFlash01Y"
 	AltMuzzleEffect		"Blaster/MuzzleFlash01Y"
@@ -214,15 +215,12 @@ WeaponInfo2
 	MissileMissEffect	"Blaster/Impact_Wall01Y"
 	MissileHitHumanEffect	"Blaster/Impact_Wall01Y"
 	MissileHitDroidEffect	"Blaster/Impact_Wall01Y"
-	FlashSound0	"sound/weapons/mwc-35c/alt_fire.wav"
 	hasAnimOverrides	1
-	animReadyRun	BOTH_STAND3
-	animReady	BOTH_STAND3
-	animReadyWalk	BOTH_STAND3
-	animReadyNoAmmo	BOTH_ATTACK3
-	animAttackRun	BOTH_ATTACK3
-	animAttack	BOTH_ATTACK3
-	animAttackWalk	BOTH_ATTACK3
+	animReadyWalk		BOTH_WESTARM5_READY
+	animReadyNoAmmo		BOTH_WESTARM5_ATTACK
+	animAttackRun		BOTH_WESTARM5_ATTACK
+	animAttack			BOTH_WESTARM5_ATTACK
+	animAttackWalk		BOTH_WESTARM5_ATTACK
 	animStand	BOTH_WOOKIEE_RAGE_STAND
 }
 
@@ -238,6 +236,7 @@ WeaponInfo3
 	damagemod	1.05
 	ratemod	.95
 	velocitymod	1.05
+	FPMult		1.05
 	hasAnimOverrides	1
 	animReadyRun	BOTH_WESTARM5_RUN1
 	animReady	BOTH_WESTARM5_READY
