@@ -4,16 +4,16 @@ ClassInfo
 	name				"v7_Noghri"
 	MBClass				MB_CLASS_BOUNTY_HUNTER
 	weapons				WP_MELEE|WP_SABER
-	attributes			MB_ATT_FP_SABER_DEFENSE,0|MB_ATT_DEXTERITY,1|MB_ATT_AMMO,3|MB_ATT_WOOKIEE_FURY,3|MB_ATT_BUNNY_HOP,1|MB_ATT_CLOAK,2
+	attributes			MB_ATT_FP_SABER_DEFENSE,0|MB_ATT_DEXTERITY,1|MB_ATT_AMMO,3|MB_ATT_WOOKIEE_FURY,3|MB_ATT_BUNNY_HOP,1|MB_ATT_CLOAK,1
 
-	maxhealth			100
-	rankhealth			120,160
+	maxhealth			120
+	rankhealth			160
 
 	maxarmor			60
 	rankarmor			80
 
 	basespeed			230
-	rankbaseSpeed		240,260
+	rankbaseSpeed		250
 
 	modelscale			0.97
 	classNumberLimit	2
@@ -62,6 +62,7 @@ ClassInfo
 	meleespecial2		EAS_HI_DEX
 	special3			EAS_HI_POISON
 	meleespecial3		EAS_HI_POISON
+	special4			EAS_HI_CLOAK
 	WalkBackward		BOTH_WALKBACK_DUAL
 	WalkForward			BOTH_WALK_DUAL
 
@@ -70,14 +71,7 @@ ClassInfo
 	isCustomBuild		1
 	mbPoints			50
 
-	hasCustomSpec		2
-	isOnlyOneSpec		1
-	customSpecName_1	"Assassin"
-	customSpecIcon_1	"gfx/menus/alpha/icon_weap_crouch"
-	customSpecDesc_1	"Potential 2-life"
-	customSpecName_2	"Elite"
-	customSpecIcon_2	"gfx/menus/alpha/icon_saberdual"
-	customSpecDesc_2	"1-life"
+	c_att_exclusive	0,5|5,6|5,7|5,8
 
 	c_att_0				"MB_ATT_FP_SABER_DEFENSE|Saber Defense|16"
 	c_att_1				"MB_ATT_PISTOL|Disruptor Pistol|8|^2Damage: 2.2x, Drain: 2.2x, Velocity: 1.75x,
@@ -86,32 +80,16 @@ ClassInfo
 ^1Velocity: .5x, RoF: .66x, Reload: .71x"
 	c_att_3				"MB_ATT_T21|T-21 Heavy Blaster|2,6,2"
 	c_att_4				"MB_ATT_FP_SEE|Hunter Sense|4"
-	c_att_5				"MB_ATT_RESPAWNS|Reinforcement|26"
-	c_att_6				"MB_ATT_HEALTH|Health: 120|2"
-	c_att_7				"MB_ATT_BASESPEED|Move Speed: 240|2"
-	c_att_8				"MB_ATT_KNOCKDOWN_ROLL|Knockdown Roll|10"
-	c_att_9				"MB_ATT_WHISTLINGBIRD|Whistling Birds ^3[Melee CS1]|4|^2Hit: Slow"
-	c_att_10			"MB_ATT_DEXTERITY|Dexterity/Roll ^3[CS2]|-1,-1,4"
-	c_att_11			"MB_ATT_POISON_DART|Poison Dart ^3[Melee CS3]|2,2|^2Hit: Track"
-	c_att_12			"MB_ATT_FLIPKICK|Flipkick ^3[Contact Jump]|4"
-
-
-	c_att_15			"MB_ATT_FP_SABER_DEFENSE|Saber Defense|15"
-	c_att_16			"MB_ATT_PISTOL|Disruptor Pistol|6|^2Damage: 2.2x, Drain: 2.2x, Velocity: 1.75x,
-^1RoF: .66x, Reload: .06x"
-	c_att_17			"MB_ATT_BOWCASTER|Stokhli Spray Stick ^9(Bow)|5|^2Hit: Poison/stagger, Damage: 1.25x, Drain: 2x,
-^1Velocity: .5x, RoF: .66x, Reload: .71x"
-	c_att_18			"MB_ATT_T21|T-21 Heavy Blaster|2,4,2"
-	c_att_19			"MB_ATT_FP_SEE|Hunter Sense|4"
-	c_att_20			"MB_ATT_HEALTH|Health: 120/160|1,2"
-	c_att_21			"MB_ATT_HEALING|Healing|2"
-	c_att_22			"MB_ATT_ARMOUR|Armor: 80|2"
-	c_att_23			"MB_ATT_BASESPEED|Move Speed: 240/260|2,4"
-	c_att_24			"MB_ATT_KNOCKDOWN_ROLL|Knockdown Roll|10"
-	c_att_25			"MB_ATT_WHISTLINGBIRD|Whistling Birds ^3[CS1]|3,3|^2Hit: Slow"
-	c_att_26			"MB_ATT_DEXTERITY|Dexterity/Roll ^3[CS2]|-1,-1,4"
-	c_att_27			"MB_ATT_POISON_DART|Poison Dart ^3[Melee CS3]|2,2,2|^2Hit: Track"
-	c_att_28			"MB_ATT_FLIPKICK|Flipkick ^3[Contact Jump]|4"
+	c_att_5				"MB_ATT_RESPAWNS|Reinforcement|30"
+	c_att_6				"MB_ATT_HEALTH|Health: 160|0"
+	c_att_7				"MB_ATT_HEALING|Healing|0"
+	c_att_8				"MB_ATT_ARMOUR|Armor: 80|0"
+	c_att_9				"MB_ATT_BASESPEED|Move Speed: 250|4"
+	c_att_10			"MB_ATT_CLOAK|Cloaking Device ^3[CS4]|-1,4"
+	c_att_11			"MB_ATT_WHISTLINGBIRD|Whistling Birds ^3[CS1]|2,2,2|^2Hit: Slow"
+	c_att_12			"MB_ATT_DEXTERITY|Dexterity/Roll ^3[CS2]|-1,2,4"
+	c_att_13			"MB_ATT_POISON_DART|Poison Dart ^3[Melee CS3]|2,2,2|^2Hit: Track"
+	c_att_14			"MB_ATT_FLIPKICK|Flipkick ^3[Contact Jump]|2"
 }
 
 WeaponInfo0
@@ -203,7 +181,7 @@ description	"Noghri Death Commando
 - Dex Roll ^3[CS2]
 
 ^6Items:
-- Cloaking Device (2)
+- Cloaking Device (1)
 
 ^8Attributes:
 - Fury (3)
